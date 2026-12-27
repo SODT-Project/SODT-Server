@@ -262,7 +262,7 @@ namespace SODT_Server
 		private async Task<bool> HandleDiscovery(byte clientId, Discovery discovery, bool denyDiscovery = false)
 		{
 			// create new ecdh session key generator for this client
-			ecdhSessionKeyGenerators[clientId] = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
+			ecdhSessionKeyGenerators[clientId] = ECDiffieHellman.Create(EncryptionHandler.NamedCurve);
 			byte[] serverSessionPublicKey = ecdhSessionKeyGenerators[clientId].PublicKey.ExportSubjectPublicKeyInfo();
 			
 			// create aes session key for this client
